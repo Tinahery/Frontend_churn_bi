@@ -1,0 +1,1322 @@
+/* src/App.css */
+/**
+ * 🎨 STYLES GLOBAUX DE L'APPLICATION
+ */
+
+/* ============================================
+   1️⃣ RÉINITIALISATION & VARIABLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --success-color: #27ae60;
+  --warning-color: #f39c12;
+  --danger-color: #e74c3c;
+  --light-bg: #f9f9f9;
+  --border-color: #e0e0e0;
+  --text-dark: #333;
+  --text-light: #666;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  min-height: 100vh;
+}
+
+/* ============================================
+   2️⃣ CONTENEURS PRINCIPAUX
+   ============================================ */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+}
+
+/* ============================================
+   3️⃣ NAVBAR
+   ============================================ */
+
+.navbar-custom {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--shadow-md);
+  border-bottom: 3px solid var(--primary-color);
+  padding: 15px 20px;
+  z-index: 100;
+}
+
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand i {
+  font-size: 1.8rem;
+}
+
+.navbar-status {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge.connected {
+  background: #d5f4e6;
+  color: #0e4620;
+}
+
+.status-badge.connected i {
+  color: var(--success-color);
+  animation: pulse 2s infinite;
+}
+
+.status-badge.disconnected {
+  background: #fadbd8;
+  color: #721c24;
+}
+
+.status-badge.disconnected i {
+  color: var(--danger-color);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ============================================
+   4️⃣ ALERTS & ERREURS
+   ============================================ */
+
+.alert-error {
+  background: #fadbd8;
+  border-left: 4px solid var(--danger-color);
+  padding: 12px 15px;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  color: #721c24;
+  animation: slideDown 0.3s ease;
+}
+
+.alert-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-content i {
+  font-size: 1.2rem;
+}
+
+.alert-close {
+  background: none;
+  border: none;
+  color: #721c24;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.alert-close:hover {
+  transform: rotate(90deg);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   5️⃣ LAYOUT PRINCIPAL
+   ============================================ */
+
+.container-main {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 350px;
+  background: white;
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.map-container {
+  flex: 1;
+  position: relative;
+  background: white;
+  border-radius: 10px 0 0 0;
+  overflow: hidden;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   6️⃣ SCROLLBAR PERSONNALISÉE
+   ============================================ */
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-color);
+}
+
+/* ============================================
+   7️⃣ SECTIONS SIDEBAR
+   ============================================ */
+
+.section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.section-title i {
+  font-size: 1.3rem;
+}
+
+/* ============================================
+   8️⃣ CARTES (CARDS)
+   ============================================ */
+
+.card-custom {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.card-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   9️⃣ STATISTIQUES RAPIDES
+   ============================================ */
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-box {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  opacity: 0.9;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* ============================================
+   🔟 LOADING & SPINNERS
+   ============================================ */
+
+.loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  font-weight: 600;
+  color: var(--primary-color);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loading-overlay::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--primary-color);
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--primary-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   1️⃣1️⃣ BOUTONS GÉNÉRIQUES
+   ============================================ */
+
+.btn-custom {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-custom:active {
+  transform: translateY(0);
+}
+
+.btn-custom:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================
+   1️⃣2️⃣ INPUTS & FORMS
+   ============================================ */
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-group input:disabled,
+.input-group textarea:disabled {
+  background: var(--light-bg);
+  color: var(--text-light);
+}
+
+/* ============================================
+   1️⃣3️⃣ BADGES
+   ============================================ */
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-low {
+  background: #d5f4e6;
+  color: #0e4620;
+}
+
+.badge-medium {
+  background: #fef9e7;
+  color: #6b5b07;
+}
+
+.badge-high {
+  background: #fdebd0;
+  color: #7a4f05;
+}
+
+.badge-critical {
+  background: #fadbd8;
+  color: #721c24;
+  animation: pulse 1.5s infinite;
+}
+
+/* ============================================
+   1️⃣4️⃣ MAPPEMONDE LEGEND
+   ============================================ */
+
+.map-legend {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  z-index: 400;
+  min-width: 180px;
+}
+
+.legend-title {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+}
+
+.legend-item:last-child {
+  margin-bottom: 0;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+/* ============================================
+   1️⃣5️⃣ RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 300px;
+  }
+  
+  .quick-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-main {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    max-height: 35vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    order: 2;
+  }
+  
+  .map-container {
+    order: 1;
+    flex: 1;
+    border-radius: 0;
+    min-height: 65vh;
+  }
+  
+  #map {
+    border-radius: 0;
+  }
+  
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+  
+  .navbar-brand i {
+    font-size: 1.4rem;
+  }
+  
+  .navbar-status {
+    font-size: 0.75rem;
+  }
+  
+  .quick-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .map-legend {
+    bottom: 10px;
+    right: 10px;
+    padding: 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand {
+    font-size: 1rem;
+  }
+  
+  .navbar-brand i {
+    font-size: 1.2rem;
+  }
+  
+  .sidebar {
+    padding: 10px;
+  }
+  
+  .section-title {
+    font-size: 1rem;
+  }
+  
+  .stat-box {
+    padding: 8px;
+  }
+  
+  .stat-value {
+    font-size: 1.2rem;
+  }
+}
+
+/* ============================================
+   1️⃣6️⃣ ANIMATIONS & TRANSITIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ============================================
+   1️⃣7️⃣ IMPRESSION
+   ============================================ */
+
+@media print {
+  .navbar-custom,
+  .sidebar {
+    display: none;
+  }
+  
+  .map-container {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+
+
+/* ============================================
+   RÉSULTAT PANEL STYLES
+   À AJOUTER À LA FIN DE frontend/src/App.css
+   ============================================ */
+
+.result-panel {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary-color);
+}
+
+.result-panel.empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  color: #999;
+  text-align: center;
+}
+
+.result-panel.empty i {
+  font-size: 48px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.result-header {
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.result-client-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.result-client-name i {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+.result-region {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.risk-box {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.risk-title {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2px solid;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 1rem;
+  background: white;
+}
+
+.prob-section {
+  margin-bottom: 15px;
+}
+
+.prob-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.prob-percentage {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.prob-bar {
+  height: 24px;
+  background: var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-sm) inset;
+}
+
+.prob-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 0.75rem;
+  transition: width 0.5s ease;
+}
+
+.prob-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.confidence-section {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: var(--light-bg);
+  border-radius: 6px;
+}
+
+.confidence-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.confidence-bar {
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: var(--primary-color);
+  transition: width 0.5s ease;
+}
+
+.details-section {
+  margin-bottom: 15px;
+  padding: 12px;
+  background: var(--light-bg);
+  border-radius: 6px;
+  border-left: 3px solid var(--primary-color);
+}
+
+.details-title {
+  font-weight: bold;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.detail-value {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.recommendations-section {
+  margin-bottom: 15px;
+}
+
+.recommendations-title {
+  font-weight: bold;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recommendation {
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  border-left: 3px solid;
+}
+
+.recommendation.critical {
+  background: #fadbd8;
+  border-color: var(--danger-color);
+  color: #721c24;
+  animation: pulse 2s infinite;
+}
+
+.recommendation.high {
+  background: #fdebd0;
+  border-color: var(--warning-color);
+  color: #7a4f05;
+}
+
+.recommendation.medium {
+  background: #fef9e7;
+  border-color: #f1c40f;
+  color: #6b5b07;
+}
+
+.recommendation.low {
+  background: #d5f4e6;
+  border-color: var(--success-color);
+  color: #0e4620;
+}
+
+.actions-section {
+  display: flex;
+  gap: 6px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+}
+
+.action-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.action-btn.secondary {
+  background: #e8e8e8;
+  color: var(--text-dark);
+}
+
+.action-btn.secondary:hover {
+  background: #d8d8d8;
+}
+
+.action-btn i {
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .result-panel {
+    padding: 10px;
+  }
+
+  .prob-bar {
+    height: 20px;
+  }
+
+  .prob-text {
+    display: none;
+  }
+
+  .actions-section {
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    min-width: 45%;
+  }
+}
+
+/* ============================================
+   MAP CONTAINER - TRÈS IMPORTANT!
+   ============================================ */
+
+.map-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#map {
+  width: 100% !important;
+  height: 100% !important;
+  background: #fff;
+}
+
+.map-container {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  z-index: 400;
+  min-width: 180px;
+}
+
+.legend-title {
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.legend-item:last-child {
+  margin-bottom: 0;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.custom-marker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+}
+
+.marker-pin {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 16px;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.marker-pin:hover {
+  transform: scale(1.2);
+}
+
+.map-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  z-index: 500;
+}
+
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 10px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+
+
+
+/* ============================================
+   🔥 SECTION HEATMAP - STYLES THERMOGRAPHIQUES
+   
+   À AJOUTER À LA FIN DE: src/App.css
+   
+   Cette section contient TOUS les styles pour:
+   - Contrôles de thermographie
+   - Légendes des dégradés
+   - Marqueurs personnalisés
+   - Animations
+   
+   ============================================ */
+
+/* ============================================
+   1️⃣ CONTRÔLE PRINCIPAL DES HEATMAPS
+   ============================================ */
+
+.heatmap-controls {
+  background: white;
+  padding: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  z-index: 999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.heatmap-control-panel {
+  padding: 15px;
+  min-width: 200px;
+}
+
+/* ============================================
+   2️⃣ TITRE DES CONTRÔLES
+   ============================================ */
+
+.control-title {
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 8px;
+}
+
+/* ============================================
+   3️⃣ ITEMS DE CONTRÔLE (CHECKBOXES)
+   ============================================ */
+
+.control-item {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.control-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.control-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+.control-item input[type="checkbox"]:hover {
+  transform: scale(1.1);
+}
+
+/* ============================================
+   4️⃣ LÉGENDE DES DÉGRADÉS
+   ============================================ */
+
+.control-legend {
+  margin-top: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.legend-group {
+  margin-bottom: 12px;
+}
+
+.legend-group:last-child {
+  margin-bottom: 0;
+}
+
+.legend-title {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.legend-gradient {
+  height: 20px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  border: 1px solid #ddd;
+}
+
+/* ============================================
+   5️⃣ DÉGRADÉS DES HEATMAPS
+   ============================================ */
+
+/* Dégradé Densité: Bleu → Cyan → Vert → Jaune → Rouge */
+.density-gradient {
+  background: linear-gradient(90deg, 
+    #0000ff 0%,
+    #00ffff 25%,
+    #00ff00 50%,
+    #ffff00 75%,
+    #ff0000 100%
+  );
+}
+
+/* Dégradé Churn: Vert → Jaune → Orange → Orange-Rouge → Rouge */
+.churn-gradient {
+  background: linear-gradient(90deg,
+    #00ff00 0%,
+    #ffff00 25%,
+    #ff8800 50%,
+    #ff4400 75%,
+    #ff0000 100%
+  );
+}
+
+.legend-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* ============================================
+   6️⃣ MARQUEURS PERSONNALISÉS
+   ============================================ */
+
+.marker-popup {
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  color: #333;
+  line-height: 1.5;
+}
+
+.marker-popup strong {
+  color: #667eea;
+  font-size: 0.9rem;
+}
+
+.custom-marker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+  animation: markerFadeIn 0.3s ease-in-out;
+}
+
+.marker-pin {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 16px;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.marker-pin:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   7️⃣ ANIMATIONS
+   ============================================ */
+
+@keyframes markerFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   8️⃣ RESPONSIVE (Mobile)
+   ============================================ */
+
+@media (max-width: 768px) {
+  .heatmap-control-panel {
+    min-width: 160px;
+    padding: 10px;
+  }
+  
+  .control-title {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+  
+  .control-item {
+    margin-bottom: 8px;
+  }
+  
+  .control-item label {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  
+  .control-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .legend-group {
+    margin-bottom: 8px;
+  }
+}
+
+/* ============================================
+   9️⃣ DARK MODE (Optionnel)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  .heatmap-controls {
+    background: #2a2a2a;
+    color: #e0e0e0;
+  }
+  
+  .heatmap-control-panel {
+    color: #e0e0e0;
+  }
+  
+  .control-item label {
+    color: #e0e0e0;
+  }
+  
+  .control-title {
+    color: #667eea;
+    border-color: #667eea;
+  }
+  
+  .control-legend {
+    border-color: #444;
+  }
+  
+  .legend-gradient {
+    border-color: #555;
+  }
+  
+  .legend-title {
+    color: #aaa;
+  }
+  
+  .legend-labels {
+    color: #999;
+  }
+}
+
+/* ============================================
+   FIN DE LA SECTION HEATMAP
+   ============================================ */
